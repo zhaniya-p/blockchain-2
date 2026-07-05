@@ -1,0 +1,13 @@
+node_modules/
+build/
+.dart_tool/
+*.apk
+*.aab
+Library/
+Temp/
+obj/
+bin/
+.vs/
+__pycache__/
+*.pyc
+.env

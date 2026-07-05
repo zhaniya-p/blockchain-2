@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>dApp — ERC20 + ERC721</title>
+</head>
+<body>
+  <h2>dApp</h2>
+
+  <button id="connect">Connect MetaMask</button>
+  <p>Wallet: <span id="wallet">-</span></p>
+  <p>Network: <span id="net">-</span></p>
+  <p>Last TX: <span id="tx">-</span></p>
+
+  <hr />
+
+  <h3>ERC-20</h3>
+  <p>Token: <span id="token-info">-</span></p>
+  <p>
+    Balance (human): <span id="erc20-balance-human">0</span><br/>
+    Balance (raw): <span id="erc20-balance-raw">0</span>
+  </p>
+
+  <input id="erc20-recipient" placeholder="recipient address" style="width:420px" />
+  <input id="erc20-amount" placeholder="amount (e.g. 1.5)" style="width:160px" />
+  <button id="send-token">Send</button>
+
+  <hr />
+
+  <h3>ERC-721</h3>
+  <input id="nft-recipient" placeholder="recipient address" style="width:420px" />
+  <input id="nft-tokenuri" placeholder="tokenURI (e.g. https://...)" style="width:420px" />
+  <button id="mint-nft">Mint NFT</button>
+
+  <h4>Your NFTs</h4>
+  <ul id="nft-list"></ul>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

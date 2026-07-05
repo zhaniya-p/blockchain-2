@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blog CRUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Blog CRUD</h1>
+
+  <form id="blogForm">
+    <input type="text" id="title" placeholder="Title" required>
+    <textarea id="body" placeholder="Body" required></textarea>
+    <input type="text" id="author" placeholder="Author">
+    <button type="submit" id="submitBtn">Create</button>
+  </form>
+
+  <h2>Blogs</h2>
+  <ul id="blogList"></ul>
+
+<script>
+const API_URL = 'http://localhost:5000/blogs';
+const form = document.getElementById('blogForm');
+const blogList = document.getElementById('blogList');
+const submitBtn = document.getElementById('submitBtn');
+
+let editId = null;
+
+// CREATE / UPDATE
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const blogData = {
+    title: title.value,
+    body: body.value,
+    author: author.value || 'Anonymous'
+  };
+
+  if (editId) {
+    // UPDATE
+    await fetch(`${API_URL}/${editId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(blogData)
+    });
+    editId = null;
+    submitBtn.textContent = 'Create';
+  } else {
+    // CREATE
+    await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(blogData)
+    });
+  }
+
+  form.reset();
+  loadBlogs();
+});
+
+// READ
+async function loadBlogs() {
+  const res = await fetch(API_URL);
+  const blogs = await res.json();
+  blogList.innerHTML = '';
+
+  blogs.forEach(blog => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div>
+        <strong>${blog.title}</strong> — ${blog.author}<br>
+        ${blog.body}
+      </div>
+      <div>
+        <button onclick="editBlog('${blog._id}', '${blog.title}', '${blog.body}', '${blog.author}')">Edit</button>
+        <button onclick="deleteBlog('${blog._id}')">Delete</button>
+      </div>
+    `;
+    blogList.appendChild(li);
+  });
+}
+
+// EDIT
+function editBlog(id, titleText, bodyText, authorText) {
+  title.value = titleText;
+  body.value = bodyText;
+  author.value = authorText;
+  editId = id;
+  submitBtn.textContent = 'Update';
+}
+
+// DELETE
+async function deleteBlog(id) {
+  await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+  loadBlogs();
+}
+
+loadBlogs();
+</script>
+
+</body>
+</html>
